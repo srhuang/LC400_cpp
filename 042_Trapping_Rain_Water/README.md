@@ -1,6 +1,6 @@
 042 Trapping Rain Water
 ===
-
+`Array` `Two Pointers`
 # Explanation
 * Array index 差距代表 width,  Array value 代表海拔圖。
 * 計算最大蓄水量。
@@ -14,7 +14,24 @@
 * Time: $O(n^2)$
 * Space: $O(1)$
 
-# Approach 2: Two Pointers
+# Approach 2: Dynamic Programming
+* First run: find the maximum height from the left.
+* Second run: find the maximum height from the right.
+* Third run: for each index, `min(left[i], right[i]) - height[i]`.
+
+## Complexity
+* Time: $O(n)$, for three runs.
+* Space: $O(n)$, for array `left` and `right`.
+
+# Approach 3: Using stacks
+* Stack 裡面儲存的 index, height[index] 一定是從高到低（或等於）。
+* 最終蓄水量是橫向加總，相較於其他三種解法都是直向加總。
+
+## Complexity
+* Time: $O(n)$, each bar could be inserted and deleted from stack.
+* Space: $O(n)$, maximum stack size.
+
+# Approach 4: Two Pointers
 * 用兩個 pointer： 一個指向頭，一個指向尾端。
 * `left_max` 紀錄截至目前左邊最高的數值。
 * `right_max` 紀錄截至目前右邊最高的數值。

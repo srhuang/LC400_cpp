@@ -1,49 +1,40 @@
 #include <iostream>
-#include <vector>
 
 using namespace std;
 
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int size = height.size();
-        int water = 0;
-        for (int i = 0; i < size; i++)
-        {
+        int sz = height.size();
+        int ans = 0;
+        for (int i = 0; i < sz; i++) {
             int left_max = 0;
             int right_max = 0;
             // check left side
-            for (int j = i; j >= 0; j--)
-            {
+            for (int j = i; j >= 0; j--) {
                 left_max = max(left_max, height[j]);
             }
-
             // check right side
-            for (int j = i; j < size; j++)
-            {
+            for (int j = i; j < sz; j++) {
                 right_max = max(right_max, height[j]);
             }
-
-            water += min(left_max, right_max) - height[i];
+            // calculate the answer
+            ans += min(left_max, right_max) - height[i];
         }
-
-        return water;
+        return ans;
     }
 };
 
-int main(int argc, char* argv[])
-{
-    // input data
-    int ary[] = {0,1,0,2,1,0,1,3,2,1,2,1};
-    int amount = sizeof(ary) / sizeof(ary[0]);
-    vector<int> data(ary, ary + amount);
+int main(int argc, char* argv[]) {
+    // input
+    vector<int> height = {0,1,0,2,1,0,1,3,2,1,2,1};
 
     // solution
     Solution s;
-    int answer = s.trap(data);
+    int ans = s.trap(height);
 
-    // print
-    cout << "Answer: " << answer << endl;
+    // output
+    cout << "Answer: " << ans << endl;
 
     return 0;
 }

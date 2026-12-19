@@ -1,53 +1,42 @@
 #include <iostream>
-#include <vector>
 
 using namespace std;
 
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int left = 0;
-        int right = height.size() - 1;
-        int water = 0;
-        int left_max = 0;
-        int right_max = 0;
-
-        while (left < right)
-        {
-            if(height[left] < height[right]) {
-                if (height[left] >= left_max) {
-                    left_max = height[left];
-                } else {
-                    water += left_max - height[left];
-                }
-                left++;
-            } else {
-                if (height[right] >= right_max) {
-                    right_max = height[right];
-                } else {
-                    water +=right_max - height[right];
-                }
-                right--;
-            }
+        int sz = height.size();
+        int ans = 0;
+        vector<int> left_max(sz);
+        vector<int> right_max(sz);
+        // maximum height from left
+        left_max[0] = height[0];
+        for (int i = 1; i < sz; i++) {
+            left_max[i] = max(height[i], left_max[i - 1]);
         }
-
-        return water;
+        // maximum height from right
+        right_max[sz - 1] = height[sz - 1];
+        for (int i = sz - 2; i >= 0; i--) {
+            right_max[i] = max(height[i], right_max[i + 1]);
+        }
+        // calculate the answer
+        for (int i = 1; i < sz - 1; i++) {
+            ans += min(left_max[i], right_max[i]) - height[i];
+        }
+        return ans;
     }
 };
 
-int main(int argc, char* argv[])
-{
-    // input data
-    int ary[] = {0,1,0,2,1,0,1,3,2,1,2,1};
-    int amount = sizeof(ary) / sizeof(ary[0]);
-    vector<int> data(ary, ary + amount);
+int main(int argc, char* argv[]) {
+    // input
+    vector<int> height = {0,1,0,2,1,0,1,3,2,1,2,1};
 
     // solution
     Solution s;
-    int answer = s.trap(data);
+    int ans = s.trap(height);
 
-    // print
-    cout << "Answer: " << answer << endl;
+    // output
+    cout << "Answer: " << ans << endl;
 
     return 0;
 }
